@@ -601,5 +601,42 @@ $("reset").dataset.on=location.hash==="#admin"?"1":"";route();
   };
 })();
 </script>
+<style>
+#board{margin-top:16px;background:var(--ivory);color:var(--ink);border-radius:24px;padding:18px 16px;box-shadow:0 20px 44px -18px rgba(0,0,0,.62),0 0 0 1px rgba(217,180,106,.55) inset}
+#board h3{font-family:var(--serif);font-size:19px;margin:0 0 4px;text-align:center}
+#board table{width:100%;border-collapse:collapse;font-size:13px}
+#board th{font-size:11.5px;color:var(--mute);font-weight:600;padding:6px 2px}
+#board td{padding:7px 2px;border-top:1px solid var(--line);text-align:center}
+#board th:first-child,#board td:first-child{text-align:left}
+#board .sum{text-align:center;font-size:12px;color:var(--pine);font-weight:600}
+@media(min-width:1100px){#draw{position:relative}#board{position:absolute;top:0;left:calc(100% + 20px);width:288px;margin:0}}
+</style>
+<script>
+/* Bảng trạng thái người chơi */
+(function(){
+  var box=document.createElement("aside");box.id="board";box.className="hide";
+  box.innerHTML='<h3>Tiến độ mọi người</h3><div class="sum"></div><table><thead><tr><th scope="col">Tên</th><th scope="col">Bốc thăm</th><th scope="col">Điều kiện</th></tr></thead><tbody></tbody></table>';
+  $("draw").appendChild(box);
+  var n=0;
+  async function refresh(){
+    var my=++n;
+    try{
+      var r=await api("status");if(my!==n||!r.list)return;
+      var tb=box.querySelector("tbody");tb.textContent="";var d=0,w=0;
+      r.list.forEach(function(x){
+        d+=x.drawn;w+=x.wished;var tr=tb.insertRow();
+        [x.name,x.drawn?"✅":"⏳",x.wished?"✅":"⏳"].forEach(function(t){tr.insertCell().textContent=t});
+      });
+      box.querySelector(".sum").textContent=d+"/"+r.list.length+" đã bốc • "+w+"/"+r.list.length+" đã ra điều kiện";
+      box.classList.remove("hide");
+    }catch(e){}
+  }
+  var old=api;
+  api=async function(path,body){var r=await old(path,body);if(body)refresh();return r};
+  refresh();
+  setInterval(function(){if(!document.hidden)refresh()},15000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
+})();
+</script>
 </body>
 </html>
