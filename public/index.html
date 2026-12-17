@@ -4,130 +4,186 @@
 <meta charset="utf-8">
 <title>Secret Santa 2026 – Novotel Saigon Centre</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@600;700;800&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#6b0f1f;--bg2:#3d0812;--gold:#f2b632;--cream:#fff1c9;--ink:#2a0a10;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{height:100%}
+:root{--wine:#4a0b17;--wine2:#2e0610;--rose:#7a1427;--gold:#d9b46a;--gold2:#f0d8a2;--ivory:#fbf3e4;--paper:#fffaf0;--ink:#2b0c12;--mute:#7a6a5c;--line:#e3d4b5;--pine:#1d4a39;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;--sans:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;color-scheme:dark;box-sizing:border-box}
 *{box-sizing:border-box}
-body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 0,var(--bg),var(--bg2));color:var(--cream);font-family:Inter,"Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:16px}
-.card{width:100%;max-width:460px;border:2px solid var(--gold);border-radius:24px;padding:28px 20px;text-align:center;position:relative;outline:1px solid rgba(242,182,50,.5);outline-offset:-10px}
-.pill{display:inline-block;border:1px solid var(--gold);border-radius:99px;padding:7px 18px;font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--gold);background:rgba(0,0,0,.2)}
-h1{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-size:42px;line-height:1.1;margin:18px 0 6px;color:var(--cream)}
-.hotel{font-size:15px;font-weight:600;color:var(--gold);margin:0 0 4px}
-.sub{opacity:.85;margin:6px 0 18px;font-size:15px}
-select,button,input{font:inherit;width:100%;border-radius:14px;border:1px solid var(--gold);padding:13px 14px}
-select,input{background:#fff;color:var(--ink)}
-button{background:var(--gold);color:var(--ink);font-weight:700;cursor:pointer;margin-top:12px;border:0}
-button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-.result{margin-top:18px;padding:20px;border-radius:18px;background:rgba(255,255,255,.08);border:1px dashed var(--gold)}
-.result b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:32px;color:var(--gold);margin-top:6px}
-.hide{display:none}
-textarea{font:inherit;width:100%;border-radius:14px;border:1px solid var(--gold);padding:13px 14px;background:#fff;color:var(--ink);margin-top:12px;resize:vertical}
-.note{font-size:13px;opacity:.85;margin-top:10px;min-height:16px}
-.req{margin:12px 0;padding:12px;border-radius:12px;background:rgba(0,0,0,.25);text-align:left;white-space:pre-wrap;word-break:break-word}
-.req small{opacity:.7}
-.foot{margin-top:22px;font-weight:700;color:var(--gold);font-size:14px}
-.nav{margin-top:16px;font-size:13px}
-.nav a{color:var(--cream);opacity:.8}
-.qrbox{background:#fff;border-radius:22px;padding:18px;display:inline-block;border:3px solid var(--gold);position:relative;margin:6px 0 16px}
-.qrbox .gift{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid #9b1c2c;display:flex;align-items:center;justify-content:center;font-size:28px}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;font-family:var(--sans);color:var(--ivory);line-height:1.55;
+  background:radial-gradient(ellipse at 50% -10%,#7a1427 0,var(--wine) 45%,var(--wine2) 100%) fixed;
+  padding:max(20px,env(safe-area-inset-top,0px)) 16px max(28px,env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(circle,rgba(240,216,162,.55) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(240,216,162,.35) 0 1px,transparent 1.6px);
+  background-size:62px 62px,97px 97px;background-position:0 0,31px 47px}
+.wrap{position:relative;max-width:480px;margin:0 auto}
+.hide{display:none!important}
+a{color:var(--gold2)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+.mast{text-align:center;padding:14px 4px 22px}
+.brand{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--gold)}
+.brand::before,.brand::after{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(40px,12vw,56px);line-height:1.05;margin:14px 0 10px;color:var(--ivory);letter-spacing:-.01em}
+.lede{margin:0 auto;max-width:34ch;color:#e9d9bf;font-size:16px}
+
+.card{background:var(--ivory);color:var(--ink);border-radius:22px;padding:22px 20px 20px;margin-bottom:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6),0 0 0 1px rgba(217,180,106,.5) inset}
+.step{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:700;font-size:21px;margin-bottom:16px}
+.step b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--rose);color:var(--ivory);display:grid;place-items:center;font:600 15px var(--sans)}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fffdf8;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px}
+select:disabled{background:#f3ead7;color:var(--ink);opacity:1}
+textarea{resize:vertical;min-height:96px}
+.count{text-align:right;font-size:12px;color:var(--mute);margin-top:4px}
+.hint{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+.btn{display:block;width:100%;font:600 16px var(--sans);border:0;border-radius:12px;padding:15px 16px;margin-top:14px;cursor:pointer;background:var(--rose);color:var(--ivory);transition:transform .12s,background .12s}
+.btn:hover{background:#8d1a31}.btn:active{transform:scale(.98)}
+.btn.gold{background:var(--gold);color:var(--ink)}.btn.gold:hover{background:var(--gold2)}
+.btn:disabled{opacity:.6;cursor:wait}
+.link{display:block;margin:14px auto 0;background:none;border:0;font:500 14.5px var(--sans);color:var(--rose);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px}
+#msg{min-height:22px;margin:10px 0 0;font-size:14px;color:var(--pine);font-weight:500}
+#msg.err{color:#b3261e}
+.note{margin-top:12px;padding:14px 16px;border-radius:12px;background:#f3ead7;border-left:4px solid var(--gold);font-size:15px;white-space:pre-wrap;word-break:break-word}
+.note small{display:block;color:var(--mute);margin-bottom:4px}
+
+/* Thẻ quà: điểm nhấn chính của trang */
+#res{margin-top:22px}
+.tag{position:relative;margin:34px auto 6px;max-width:340px;background:var(--paper);border:1.5px solid var(--gold);border-radius:6px 6px 18px 18px;padding:40px 22px 24px;text-align:center;box-shadow:0 14px 28px -14px rgba(74,11,23,.55);transform-origin:50% -30px}
+.tag::before{content:"";position:absolute;left:50%;top:14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ivory);border:1.5px solid var(--gold);box-shadow:inset 0 0 0 3px var(--paper)}
+.tag::after{content:"";position:absolute;left:50%;top:-34px;width:2px;height:48px;margin-left:-1px;background:linear-gradient(var(--rose),#a3223a)}
+.tag-k{margin:0 0 4px;font-size:15px;color:var(--mute)}
+.tag-name{margin:0 0 18px;font-family:var(--serif);font-weight:800;font-size:clamp(28px,8vw,36px);line-height:1.15;color:var(--rose);word-break:break-word}
+.tag-cond{border-top:1px dashed var(--gold);padding-top:14px;text-align:left}
+.tag-cond span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.tag-cond p{margin:0;font-size:16px;white-space:pre-wrap;word-break:break-word}
+#res.drop .tag{animation:swing 1s cubic-bezier(.2,.8,.3,1) both}
+@keyframes swing{0%{transform:translateY(-26px) rotate(-9deg);opacity:0}45%{opacity:1}60%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}100%{transform:none}}
+
+.prog{margin:6px 4px 0;text-align:center;color:#e9d9bf;font-size:13.5px}
+.bar{height:4px;border-radius:4px;background:rgba(240,216,162,.25);overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.foot{margin:18px 0 0;text-align:center;color:var(--gold);font-size:14px;font-weight:500}
+.nav{margin-top:12px;text-align:center;font-size:14px}
+#reset{color:var(--gold2)}
+
+/* Poster */
+.poster{background:var(--wine);border:2px solid var(--gold);border-radius:26px;outline:1px solid rgba(217,180,106,.55);outline-offset:-11px;padding:34px 22px 28px;text-align:center}
+.p-k{margin:0;display:inline-block;border:1px solid var(--gold);border-radius:99px;padding:6px 18px;font-size:14px;font-weight:600;color:var(--gold)}
+.poster h2{font-family:var(--serif);font-weight:800;font-size:clamp(38px,11vw,50px);line-height:1.08;margin:18px 0 6px}
+.p-h{margin:0;color:var(--gold);font-weight:600;font-size:17px}
+.p-s{margin:12px auto 20px;max-width:30ch;color:#e9d9bf}
+.qrbox{position:relative;display:inline-block;background:#fff;border:3px solid var(--gold);border-radius:22px;padding:18px;margin-bottom:16px}
 #qr canvas,#qr img{display:block}
-.url{display:inline-block;border:1px solid rgba(242,182,50,.6);border-radius:99px;padding:9px 18px;font-weight:700;background:rgba(0,0,0,.25);word-break:break-all;font-size:14px}
-.snow{position:absolute;opacity:.25;font-size:26px}
-.baubles{font-size:30px;letter-spacing:10px}
-@media print{body{background:#6b0f1f}.nav,.edit{display:none}}
+.gift{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid #9b1c2c;display:grid;place-items:center;font-size:28px}
+.url{display:inline-block;max-width:100%;border:1px solid rgba(217,180,106,.7);border-radius:99px;padding:9px 18px;font-weight:600;font-size:14px;word-break:break-all}
+@media(prefers-reduced-motion:reduce){#res.drop .tag{animation:none}.bar i,.btn{transition:none}}
+@media print{body{background:var(--wine)}body::before,.nav{display:none}}
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="snow" style="left:14px;top:90px">❄</span><span class="snow" style="right:14px;top:60px">❄</span>
+<main class="wrap">
 
-  <!-- VIEW 1: CHỌN TÊN + YÊU CẦU + BỐC THĂM -->
-  <div id="draw">
-    <div class="baubles">🎄🎁🎄</div>
-    <div class="pill">TRAO ĐỔI QUÀ GIÁNG SINH</div>
+<div id="draw">
+  <header class="mast">
+    <div class="brand">Novotel Saigon Centre</div>
     <h1>Secret Santa 2026</h1>
-    <p class="hotel">Novotel Saigon Centre</p>
-    <p class="sub">Bước 1: chọn tên và đặt một điều kiện mà người nhận quà của bạn phải thực hiện. Bước 2: bốc thăm ngẫu nhiên để biết bạn tặng quà cho ai (mỗi người chỉ bốc một lần).</p>
-    <select id="who-sel"></select>
-    <div class="note" id="who"></div>
-    <textarea id="wish" rows="3" maxlength="300" placeholder="Điều kiện cho người nhận quà của bạn (VD: phải hát một bài, chụp ảnh selfie cùng tôi, mời tôi ly cà phê...)"></textarea>
-    <button id="save">✍️ Lưu điều kiện</button>
-    <div id="msg" class="note"></div>
-    <button id="go" class="ghost">🎁 Bốc thăm</button>
-    <div id="res" class="result hide">
-      <div>Bạn sẽ tặng quà cho<b id="rName"></b></div>
-      <div class="req"><small>Điều kiện bạn đặt cho người nhận:</small><div id="rWish"></div></div>
-      <button class="ghost" id="mine">🎀 Xem điều kiện khi bạn nhận quà</button>
-      <div class="req hide" id="mineBox"><small>Santa bí mật của bạn đặt điều kiện:</small><div id="mineTxt"></div></div>
-      <p style="opacity:.8;font-size:13px">🤫 Đừng nói với ai nhé!</p>
-      <button class="ghost" id="hideBtn">Ẩn kết quả</button>
-    </div>
-    <div class="note" id="prog"></div>
-    <button class="ghost hide" id="reset">Đặt lại toàn bộ (quản trị)</button>
-    <div class="foot" id="foot1"></div>
-    <div class="nav"><a href="#poster">Xem poster / mã QR</a></div>
-  </div>
+    <p class="lede">Chọn tên, đặt điều kiện cho người nhận quà của bạn, rồi bốc thăm xem bạn tặng ai.</p>
+  </header>
 
-  <!-- VIEW 2: POSTER -->
-  <div id="poster" class="hide">
-    <div class="pill">TRAO ĐỔI QUÀ GIÁNG SINH</div>
-    <h1>Secret Santa 2026</h1>
-    <p class="hotel">Novotel Saigon Centre</p>
-    <p class="sub">Quét mã để bốc thăm người nhận quà của bạn!</p>
-    <div class="qrbox"><div id="qr"></div><div class="gift">🎁</div></div><br>
-    <div class="url" id="urlShow"></div>
-    <div class="foot" id="foot2"></div>
-    <div class="edit" style="margin-top:20px;text-align:left">
-      <label style="font-size:13px;opacity:.85">Dán link trang này vào đây để tạo lại mã QR:</label>
-      <input id="urlIn" placeholder="https://..." style="margin-top:6px">
-      <button class="ghost" id="mk">Tạo lại mã QR</button>
+  <section class="card" aria-labelledby="t1">
+    <div class="step" id="t1"><b>1</b>Tên và điều kiện của bạn</div>
+    <label for="who-sel">Tên của bạn</label>
+    <select id="who-sel"><option value="">Đang tải danh sách...</option></select>
+    <p class="hint" id="who"></p>
+    <label for="wish">Điều kiện cho người nhận quà của bạn</label>
+    <textarea id="wish" maxlength="300" placeholder="Ví dụ: hát một bài, chụp ảnh selfie cùng tôi, mời tôi ly cà phê"></textarea>
+    <div class="count"><span id="cnt">0</span>/300</div>
+    <button class="btn" id="save">Lưu điều kiện</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="t2">
+    <div class="step" id="t2"><b>2</b>Bốc thăm</div>
+    <p class="hint" style="margin-top:0">Mỗi người bốc một lần. Kết quả được khóa theo tên, vào lại vẫn thấy đúng người bạn đã bốc.</p>
+    <button class="btn gold" id="go">Bốc thăm ngẫu nhiên</button>
+    <div id="res" class="hide" aria-live="polite">
+      <div class="tag">
+        <p class="tag-k">Bạn tặng quà cho</p>
+        <p class="tag-name" id="rName"></p>
+        <div class="tag-cond"><span>Điều kiện bạn đặt cho người nhận</span><p id="rWish"></p></div>
+      </div>
+      <button class="link" id="hideBtn">Ẩn kết quả</button>
     </div>
-    <div class="nav"><a href="#draw">← Về trang bốc thăm</a></div>
-  </div>
+    <button class="link" id="mine">Xem điều kiện khi bạn nhận quà</button>
+    <div class="note hide" id="mineBox"><small>Santa bí mật của bạn đặt điều kiện</small><span id="mineTxt"></span></div>
+  </section>
+
+  <div class="prog"><div class="bar"><i id="barI"></i></div><span id="prog"></span></div>
+  <button class="link hide" id="reset">Đặt lại toàn bộ (quản trị)</button>
+  <p class="foot" id="foot1"></p>
+  <p class="nav"><a href="#poster">Poster và mã QR</a></p>
 </div>
 
+<div id="poster" class="hide">
+  <div class="poster">
+    <p class="p-k">Trao đổi quà Giáng sinh</p>
+    <h2>Secret Santa 2026</h2>
+    <p class="p-h">Novotel Saigon Centre</p>
+    <p class="p-s">Quét mã để chọn tên và bốc thăm người nhận quà của bạn</p>
+    <div class="qrbox"><div id="qr"></div><div class="gift">🎁</div></div><br>
+    <div class="url" id="urlShow"></div>
+    <p class="foot" id="foot2"></p>
+  </div>
+  <p class="nav"><a href="#draw">Về trang bốc thăm</a></p>
+</div>
+
+</main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-// ====== CẤU HÌNH: sửa danh sách tên (đúng thứ tự, không đổi sau khi đã chia) ======
 var PLAYERS=[],$=function(i){return document.getElementById(i)},sel=$("who-sel"),ST={drawn:false};
 async function api(path,body){var r=await fetch("/api/"+path,{method:body?"POST":"GET",headers:{"content-type":"application/json"},body:body?JSON.stringify(body):undefined});return r.json()}
-function say(t){$("msg").textContent=t}
+function say(t,err){var m=$("msg");m.textContent=t;m.className=err?"err":""}
 function idx(){return PLAYERS.indexOf(sel.value)}
-function updGo(){$("go").textContent=ST.drawn?"🎁 Xem lại kết quả":"🎲 Bốc thăm ngẫu nhiên"}
+function updGo(){$("go").textContent=ST.drawn?"Xem lại kết quả":"Bốc thăm ngẫu nhiên"}
+function cnt(){$("cnt").textContent=$("wish").value.length}
 async function load(){var i=idx();if(i<0)return;var m=await api("me?p="+i);ST=m;
-  if(m.myWish&&!$("wish").value)$("wish").value=m.myWish;
-  $("prog").textContent="Đã đặt điều kiện: "+m.wishCount+"/"+PLAYERS.length+" • Đã bốc thăm: "+m.drawCount+"/"+PLAYERS.length;updGo()}
-function showRes(){$("rName").textContent=PLAYERS[ST.to];
-  $("rWish").textContent=ST.myWish||"(Bạn chưa lưu điều kiện, hãy nhập ở trên rồi bấm Lưu điều kiện)";
-  $("res").classList.remove("hide");$("go").classList.add("hide")}
-sel.onchange=function(){$("mineBox").classList.add("hide");$("res").classList.add("hide");$("go").classList.remove("hide");$("wish").value="";say("");
+  if(m.myWish&&!$("wish").value){$("wish").value=m.myWish;cnt()}
+  $("prog").textContent=m.drawCount+"/"+PLAYERS.length+" người đã bốc thăm • "+m.wishCount+" người đã đặt điều kiện";
+  $("barI").style.width=(m.drawCount/PLAYERS.length*100)+"%";updGo()}
+function showRes(anim){$("rName").textContent=PLAYERS[ST.to];
+  $("rWish").textContent=ST.myWish||"Bạn chưa lưu điều kiện. Hãy nhập ở bước 1 rồi bấm Lưu điều kiện.";
+  var r=$("res");r.classList.remove("hide","drop");if(anim){void r.offsetWidth;r.classList.add("drop")}$("go").classList.add("hide")}
+sel.onchange=function(){$("mineBox").classList.add("hide");$("res").classList.add("hide");$("go").classList.remove("hide");$("wish").value="";cnt();say("");
   try{localStorage.setItem("santa-name",sel.value)}catch(e){}load()};
-$("save").onclick=async function(){var w=$("wish").value.trim();if(idx()<0){sel.focus();return}if(!w){$("wish").focus();return}
-  try{var r=await api("wish",{p:idx(),wish:w});if(r.ok){say("✅ Đã lưu điều kiện. Bạn có thể sửa và lưu lại bất cứ lúc nào.");load()}else say("Chưa lưu được, thử lại nhé.")}catch(e){say("Chưa lưu được, thử lại nhé.")}};
-$("go").onclick=async function(){var i=idx();if(i<0){sel.focus();return}
-  try{say("Đang bốc thăm...");var r=await api("draw",{p:i});if(r.error){say("Chưa bốc được, bạn thử lại nhé.");return}
-    say("");await load();showRes()}catch(e){say("Chưa bốc được, bạn thử lại nhé.")}};
-$("mine").onclick=async function(){await load();$("mineBox").classList.remove("hide");
-  $("mineTxt").textContent=ST.santaWish===null?"(Santa của bạn chưa bốc thăm, hãy quay lại sau nhé)":(ST.santaWish||"(Santa của bạn chưa đặt điều kiện, hãy quay lại sau nhé)")};
+$("wish").oninput=cnt;
+$("save").onclick=async function(){var w=$("wish").value.trim();if(idx()<0){sel.focus();say("Hãy chọn tên của bạn trước.",1);return}if(!w){$("wish").focus();say("Hãy nhập điều kiện của bạn.",1);return}
+  var b=$("save");b.disabled=true;
+  try{var r=await api("wish",{p:idx(),wish:w});if(r.ok){say("Đã lưu điều kiện. Bạn có thể sửa và lưu lại bất cứ lúc nào.");load()}else say("Chưa lưu được. Hãy thử lại.",1)}catch(e){say("Chưa lưu được. Hãy kiểm tra kết nối mạng và thử lại.",1)}
+  b.disabled=false};
+$("go").onclick=async function(){var i=idx();if(i<0){sel.focus();say("Hãy chọn tên của bạn trước.",1);return}
+  var b=$("go"),first=!ST.drawn;b.disabled=true;
+  try{say("Đang bốc thăm...");var r=await api("draw",{p:i});if(r.error){say("Chưa bốc được. Hãy thử lại.",1);b.disabled=false;return}
+    say("");await load();showRes(first)}catch(e){say("Chưa bốc được. Hãy kiểm tra kết nối mạng và thử lại.",1)}
+  b.disabled=false};
+$("mine").onclick=async function(){if(idx()<0){say("Hãy chọn tên của bạn trước.",1);return}await load();$("mineBox").classList.remove("hide");
+  $("mineTxt").textContent=ST.santaWish===null?"Santa của bạn chưa bốc thăm. Hãy quay lại sau.":(ST.santaWish||"Santa của bạn chưa đặt điều kiện. Hãy quay lại sau.")};
 $("hideBtn").onclick=function(){$("mineBox").classList.add("hide");$("res").classList.add("hide");$("go").classList.remove("hide")};
-$("reset").onclick=async function(){var k=window.prompt("Mã quản trị:");if(!k)return;if(!window.confirm("XÓA toàn bộ điều kiện và kết quả bốc thăm?"))return;
-  var r=await api("reset",{key:k});say(r.ok?"Đã đặt lại toàn bộ.":"Sai mã quản trị.");if(r.ok){ST={drawn:false};$("res").classList.add("hide");$("go").classList.remove("hide");$("wish").value="";load()}};
-function adm(){$("reset").classList.toggle("hide",location.hash!=="#admin")}
-window.addEventListener("hashchange",adm);adm();
-(async function(){try{PLAYERS=(await api("players")).players}catch(e){say("Không kết nối được máy chủ.");return}
-  sel.innerHTML='<option value="">— Chọn tên của bạn —</option>';
+$("reset").onclick=async function(){var k=window.prompt("Mã quản trị:");if(!k)return;if(!window.confirm("Xóa toàn bộ điều kiện và kết quả bốc thăm?"))return;
+  var r=await api("reset",{key:k});say(r.ok?"Đã đặt lại toàn bộ.":"Sai mã quản trị.",!r.ok);if(r.ok){ST={drawn:false};$("res").classList.add("hide");$("go").classList.remove("hide");$("wish").value="";cnt();load()}};
+function mkQR(u){$("qr").innerHTML="";$("urlShow").textContent=u;
+  if(window.QRCode)new QRCode($("qr"),{text:u,width:220,height:220,colorDark:"#14402c",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H})}
+function route(){var p=location.hash==="#poster";$("poster").classList.toggle("hide",!p);$("draw").classList.toggle("hide",p);
+  $("reset").classList.toggle("hide",location.hash!=="#admin"&&!($("reset").dataset.on));
+  if(p)mkQR(location.href.split("#")[0])}
+window.addEventListener("hashchange",function(){$("reset").dataset.on=location.hash==="#admin"?"1":"";route()});
+$("reset").dataset.on=location.hash==="#admin"?"1":"";route();
+(async function(){try{PLAYERS=(await api("players")).players}catch(e){say("Không kết nối được máy chủ. Hãy tải lại trang.",1);return}
+  sel.innerHTML='<option value="">Chọn tên của bạn</option>';
   PLAYERS.forEach(function(p){var o=document.createElement("option");o.value=p;o.textContent=p;sel.appendChild(o)});
-  var f=PLAYERS.length+" người chơi • Bí mật & Công bằng • Đừng nói với ai!";$("foot1").textContent=f;$("foot2").textContent=f;
+  var f=PLAYERS.length+" người chơi. Bí mật và công bằng, đừng nói với ai nhé!";$("foot1").textContent=f;$("foot2").textContent=f;
   $("who").textContent="Chọn đúng tên của bạn và đừng bốc thay người khác nhé.";
   try{var s0=localStorage.getItem("santa-name");if(s0&&PLAYERS.indexOf(s0)>-1){sel.value=s0;load()}}catch(e){}
 })();
-function mkQR(u){$("qr").innerHTML="";$("urlShow").textContent=u;
-  if(window.QRCode)new QRCode($("qr"),{text:u,width:220,height:220,colorDark:"#14402c",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H})}
-function base(){return location.href.split("#")[0]}
-$("mk").onclick=function(){var v=$("urlIn").value.trim();if(v)mkQR(v)};
-function route(){var p=location.hash==="#poster";$("poster").classList.toggle("hide",!p);$("draw").classList.toggle("hide",p);if(p)mkQR($("urlIn").value.trim()||base())}
-window.addEventListener("hashchange",route);route();
 </script>
 </body>
 </html>
