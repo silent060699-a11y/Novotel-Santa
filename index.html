@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Secret Santa 2026 – Novotel Saigon Centre</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#6b0f1f;--bg2:#3d0812;--gold:#f2b632;--cream:#fff1c9;--ink:#2a0a10;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 0,var(--bg),var(--bg2));color:var(--cream);font-family:Inter,"Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:16px}
+.card{width:100%;max-width:460px;border:2px solid var(--gold);border-radius:24px;padding:28px 20px;text-align:center;position:relative;outline:1px solid rgba(242,182,50,.5);outline-offset:-10px}
+.pill{display:inline-block;border:1px solid var(--gold);border-radius:99px;padding:7px 18px;font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--gold);background:rgba(0,0,0,.2)}
+h1{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-size:42px;line-height:1.1;margin:18px 0 6px;color:var(--cream)}
+.hotel{font-size:15px;font-weight:600;color:var(--gold);margin:0 0 4px}
+.sub{opacity:.85;margin:6px 0 18px;font-size:15px}
+select,button,input{font:inherit;width:100%;border-radius:14px;border:1px solid var(--gold);padding:13px 14px}
+select,input{background:#fff;color:var(--ink)}
+button{background:var(--gold);color:var(--ink);font-weight:700;cursor:pointer;margin-top:12px;border:0}
+button.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.result{margin-top:18px;padding:20px;border-radius:18px;background:rgba(255,255,255,.08);border:1px dashed var(--gold)}
+.result b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:32px;color:var(--gold);margin-top:6px}
+.hide{display:none}
+textarea{font:inherit;width:100%;border-radius:14px;border:1px solid var(--gold);padding:13px 14px;background:#fff;color:var(--ink);margin-top:12px;resize:vertical}
+.note{font-size:13px;opacity:.85;margin-top:10px;min-height:16px}
+.req{margin:12px 0;padding:12px;border-radius:12px;background:rgba(0,0,0,.25);text-align:left;white-space:pre-wrap;word-break:break-word}
+.req small{opacity:.7}
+.foot{margin-top:22px;font-weight:700;color:var(--gold);font-size:14px}
+.nav{margin-top:16px;font-size:13px}
+.nav a{color:var(--cream);opacity:.8}
+.qrbox{background:#fff;border-radius:22px;padding:18px;display:inline-block;border:3px solid var(--gold);position:relative;margin:6px 0 16px}
+.qrbox .gift{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;border:2px solid #9b1c2c;display:flex;align-items:center;justify-content:center;font-size:28px}
+#qr canvas,#qr img{display:block}
+.url{display:inline-block;border:1px solid rgba(242,182,50,.6);border-radius:99px;padding:9px 18px;font-weight:700;background:rgba(0,0,0,.25);word-break:break-all;font-size:14px}
+.snow{position:absolute;opacity:.25;font-size:26px}
+.baubles{font-size:30px;letter-spacing:10px}
+@media print{body{background:#6b0f1f}.nav,.edit{display:none}}
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="snow" style="left:14px;top:90px">❄</span><span class="snow" style="right:14px;top:60px">❄</span>
+
+  <!-- VIEW 1: CHỌN TÊN + YÊU CẦU + BỐC THĂM -->
+  <div id="draw">
+    <div class="baubles">🎄🎁🎄</div>
+    <div class="pill">TRAO ĐỔI QUÀ GIÁNG SINH</div>
+    <h1>Secret Santa 2026</h1>
+    <p class="hotel">Novotel Saigon Centre</p>
+    <p class="sub">Bước 1: chọn tên và đặt một điều kiện mà người nhận quà của bạn phải thực hiện. Bước 2: bốc thăm ngẫu nhiên để biết bạn tặng quà cho ai (mỗi người chỉ bốc một lần).</p>
+    <select id="who-sel"></select>
+    <div class="note" id="who"></div>
+    <textarea id="wish" rows="3" maxlength="300" placeholder="Điều kiện cho người nhận quà của bạn (VD: phải hát một bài, chụp ảnh selfie cùng tôi, mời tôi ly cà phê...)"></textarea>
+    <button id="save">✍️ Lưu điều kiện</button>
+    <div id="msg" class="note"></div>
+    <button id="go" class="ghost">🎁 Bốc thăm</button>
+    <div id="res" class="result hide">
+      <div>Bạn sẽ tặng quà cho<b id="rName"></b></div>
+      <div class="req"><small>Điều kiện bạn đặt cho người nhận:</small><div id="rWish"></div></div>
+      <button class="ghost" id="mine">🎀 Xem điều kiện khi bạn nhận quà</button>
+      <div class="req hide" id="mineBox"><small>Santa bí mật của bạn đặt điều kiện:</small><div id="mineTxt"></div></div>
+      <p style="opacity:.8;font-size:13px">🤫 Đừng nói với ai nhé!</p>
+      <button class="ghost" id="hideBtn">Ẩn kết quả</button>
+    </div>
+    <div class="note" id="prog"></div>
+    <button class="ghost hide" id="reset">Đặt lại toàn bộ (quản trị)</button>
+    <div class="foot" id="foot1"></div>
+    <div class="nav"><a href="#poster">Xem poster / mã QR</a></div>
+  </div>
+
+  <!-- VIEW 2: POSTER -->
+  <div id="poster" class="hide">
+    <div class="pill">TRAO ĐỔI QUÀ GIÁNG SINH</div>
+    <h1>Secret Santa 2026</h1>
+    <p class="hotel">Novotel Saigon Centre</p>
+    <p class="sub">Quét mã để bốc thăm người nhận quà của bạn!</p>
+    <div class="qrbox"><div id="qr"></div><div class="gift">🎁</div></div><br>
+    <div class="url" id="urlShow"></div>
+    <div class="foot" id="foot2"></div>
+    <div class="edit" style="margin-top:20px;text-align:left">
+      <label style="font-size:13px;opacity:.85">Dán link trang này vào đây để tạo lại mã QR:</label>
+      <input id="urlIn" placeholder="https://..." style="margin-top:6px">
+      <button class="ghost" id="mk">Tạo lại mã QR</button>
+    </div>
+    <div class="nav"><a href="#draw">← Về trang bốc thăm</a></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ====== CẤU HÌNH: sửa danh sách tên (đúng thứ tự, không đổi sau khi đã chia) ======
+var PLAYERS=[],$=function(i){return document.getElementById(i)},sel=$("who-sel"),ST={drawn:false};
+async function api(path,body){var r=await fetch("/api/"+path,{method:body?"POST":"GET",headers:{"content-type":"application/json"},body:body?JSON.stringify(body):undefined});return r.json()}
+function say(t){$("msg").textContent=t}
+function idx(){return PLAYERS.indexOf(sel.value)}
+function updGo(){$("go").textContent=ST.drawn?"🎁 Xem lại kết quả":"🎲 Bốc thăm ngẫu nhiên"}
+async function load(){var i=idx();if(i<0)return;var m=await api("me?p="+i);ST=m;
+  if(m.myWish&&!$("wish").value)$("wish").value=m.myWish;
+  $("prog").textContent="Đã đặt điều kiện: "+m.wishCount+"/"+PLAYERS.length+" • Đã bốc thăm: "+m.drawCount+"/"+PLAYERS.length;updGo()}
+function showRes(){$("rName").textContent=PLAYERS[ST.to];
+  $("rWish").textContent=ST.myWish||"(Bạn chưa lưu điều kiện, hãy nhập ở trên rồi bấm Lưu điều kiện)";
+  $("res").classList.remove("hide");$("go").classList.add("hide")}
+sel.onchange=function(){$("mineBox").classList.add("hide");$("res").classList.add("hide");$("go").classList.remove("hide");$("wish").value="";say("");
+  try{localStorage.setItem("santa-name",sel.value)}catch(e){}load()};
+$("save").onclick=async function(){var w=$("wish").value.trim();if(idx()<0){sel.focus();return}if(!w){$("wish").focus();return}
+  try{var r=await api("wish",{p:idx(),wish:w});if(r.ok){say("✅ Đã lưu điều kiện. Bạn có thể sửa và lưu lại bất cứ lúc nào.");load()}else say("Chưa lưu được, thử lại nhé.")}catch(e){say("Chưa lưu được, thử lại nhé.")}};
+$("go").onclick=async function(){var i=idx();if(i<0){sel.focus();return}
+  try{say("Đang bốc thăm...");var r=await api("draw",{p:i});if(r.error){say("Chưa bốc được, bạn thử lại nhé.");return}
+    say("");await load();showRes()}catch(e){say("Chưa bốc được, bạn thử lại nhé.")}};
+$("mine").onclick=async function(){await load();$("mineBox").classList.remove("hide");
+  $("mineTxt").textContent=ST.santaWish===null?"(Santa của bạn chưa bốc thăm, hãy quay lại sau nhé)":(ST.santaWish||"(Santa của bạn chưa đặt điều kiện, hãy quay lại sau nhé)")};
+$("hideBtn").onclick=function(){$("mineBox").classList.add("hide");$("res").classList.add("hide");$("go").classList.remove("hide")};
+$("reset").onclick=async function(){var k=window.prompt("Mã quản trị:");if(!k)return;if(!window.confirm("XÓA toàn bộ điều kiện và kết quả bốc thăm?"))return;
+  var r=await api("reset",{key:k});say(r.ok?"Đã đặt lại toàn bộ.":"Sai mã quản trị.");if(r.ok){ST={drawn:false};$("res").classList.add("hide");$("go").classList.remove("hide");$("wish").value="";load()}};
+function adm(){$("reset").classList.toggle("hide",location.hash!=="#admin")}
+window.addEventListener("hashchange",adm);adm();
+(async function(){try{PLAYERS=(await api("players")).players}catch(e){say("Không kết nối được máy chủ.");return}
+  sel.innerHTML='<option value="">— Chọn tên của bạn —</option>';
+  PLAYERS.forEach(function(p){var o=document.createElement("option");o.value=p;o.textContent=p;sel.appendChild(o)});
+  var f=PLAYERS.length+" người chơi • Bí mật & Công bằng • Đừng nói với ai!";$("foot1").textContent=f;$("foot2").textContent=f;
+  $("who").textContent="Chọn đúng tên của bạn và đừng bốc thay người khác nhé.";
+  try{var s0=localStorage.getItem("santa-name");if(s0&&PLAYERS.indexOf(s0)>-1){sel.value=s0;load()}}catch(e){}
+})();
+function mkQR(u){$("qr").innerHTML="";$("urlShow").textContent=u;
+  if(window.QRCode)new QRCode($("qr"),{text:u,width:220,height:220,colorDark:"#14402c",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H})}
+function base(){return location.href.split("#")[0]}
+$("mk").onclick=function(){var v=$("urlIn").value.trim();if(v)mkQR(v)};
+function route(){var p=location.hash==="#poster";$("poster").classList.toggle("hide",!p);$("draw").classList.toggle("hide",p);if(p)mkQR($("urlIn").value.trim()||base())}
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
