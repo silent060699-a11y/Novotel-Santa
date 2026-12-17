@@ -338,7 +338,7 @@ textarea{resize:vertical;min-height:92px}
     <label for="who-sel">Tên của bạn</label>
     <select id="who-sel"><option value="">Đang tải danh sách...</option></select>
     <p class="hint" id="who"></p>
-    <label for="wish">Điều kiện cho người nhận quà của bạn</label>
+    <label for="wish">Người được bạn tặng quà phải làm gì để nhận quà?</label>
     <textarea id="wish" maxlength="300" placeholder="Ví dụ: hát một bài, chụp ảnh selfie cùng tôi, mời tôi ly cà phê..."></textarea>
     <div class="count"><span id="cnt">0</span>/300</div>
     <button class="btn" id="save">Lưu điều kiện</button>
@@ -383,16 +383,17 @@ textarea{resize:vertical;min-height:92px}
         </svg>
         <p class="tag-k">Bạn sẽ tặng quà cho</p>
         <p class="tag-name" id="rName"></p>
-        <div class="tag-cond">
-          <span>Điều kiện bạn đặt cho người nhận</span>
+        <p style="margin:0;font-size:15.5px">🎁 Việc của bạn: chuẩn bị một món quà cho người này.</p>
+        <div class="tag-cond hide">
+          <span id="rLabel"></span>
           <p id="rWish"></p>
         </div>
       </div>
       <button class="link" id="hideBtn">Ẩn kết quả</button>
     </div>
-    <button class="link" id="mine">Xem điều kiện khi bạn nhận quà</button>
+    <button class="link" id="mine">Xem bạn phải làm gì để được nhận quà</button>
     <div class="note hide" id="mineBox">
-      <small>Santa bí mật của bạn đặt điều kiện</small>
+      <small>Muốn nhận quà từ Santa bí mật, bạn phải:</small>
       <span id="mineTxt"></span>
     </div>
   </section>
@@ -459,7 +460,7 @@ async function load(){var i=idx();if(i<0)return;var m=await api("me?p="+i);ST=m;
   if(m.myWish&&!$("wish").value){$("wish").value=m.myWish;cnt()}
   $("prog").textContent=m.drawCount+"/"+PLAYERS.length+" người đã bốc thăm • "+m.wishCount+" người đã đặt điều kiện";
   $("barI").style.width=(m.drawCount/PLAYERS.length*100)+"%";updGo()}
-function showRes(anim){$("rName").textContent=PLAYERS[ST.to];
+function showRes(anim){$("rName").textContent=PLAYERS[ST.to];$("rLabel").textContent="Muốn nhận quà từ bạn, "+PLAYERS[ST.to]+" phải:";
   $("rWish").textContent=ST.myWish||"Bạn chưa lưu điều kiện. Hãy nhập ở bước 1 rồi bấm Lưu điều kiện.";
   var r=$("res");r.classList.remove("hide","drop");
   $("giftIcon").classList.add("hide");
