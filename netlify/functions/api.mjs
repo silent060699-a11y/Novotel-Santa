@@ -49,6 +49,14 @@ export default async (req) => {
       });
     }
 
+    // Bảng trạng thái: chỉ trả về đã/chưa, không lộ ai tặng ai hay nội dung điều kiện
+    if (route === "status") {
+      const st = await read();
+      return json({ list: PLAYERS.map((name, i) => ({
+        name, drawn: st.draws[i] !== undefined, wished: !!st.wishes[i],
+      })) });
+    }
+
     if (req.method !== "POST") return json({ error: "method" }, 405);
     const body = await req.json().catch(() => ({}));
 
