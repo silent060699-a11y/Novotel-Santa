@@ -639,5 +639,44 @@ $("reset").dataset.on=location.hash==="#admin"?"1":"";route();
   document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh()});
 })();
 </script>
+<style>
+#admRes{margin-top:14px;background:var(--ivory);color:var(--ink);border-radius:20px;padding:16px}
+#admRes h3{font-family:var(--serif);font-size:19px;margin:0 0 8px;text-align:center}
+#admRes .row{padding:10px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+#admRes .row small{display:block;color:var(--mute)}
+#admRes .chk{font-size:13px;font-weight:600;text-align:center;margin:0 0 8px}
+</style>
+<script>
+/* Quản trị: xem toàn bộ kết quả */
+(function(){
+  var b=document.createElement("button");b.type="button";b.className="link";b.id="admBtn";b.style.color="var(--gold2)";
+  b.textContent="Xem toàn bộ kết quả (quản trị)";
+  var box=document.createElement("div");box.id="admRes";box.className="hide";
+  $("reset").before(b,box);
+  var p=document.createElement("p");p.className="foot hide";p.setAttribute("role","alert");box.after(p);
+  function close(){box.classList.add("hide");box.textContent="";b.textContent="Xem toàn bộ kết quả (quản trị)"}
+  function show(){var on=location.hash==="#admin";b.classList.toggle("hide",!on);p.classList.add("hide");if(!on)close()}
+  addEventListener("hashchange",show);show();
+  function el(t,x,c){var e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e}
+  b.onclick=async function(){
+    if(!box.classList.contains("hide")){close();return}
+    var k=prompt("Mã quản trị:");if(!k)return;
+    p.classList.add("hide");
+    var r;try{r=await api("results",{key:k})}catch(e){r={}}
+    if(!r.ok){p.textContent=r.error==="forbidden"?"Sai mã quản trị.":"Chưa tải được kết quả. Hãy thử lại.";p.classList.remove("hide");return}
+    box.textContent="";box.appendChild(el("h3","Toàn bộ kết quả"));
+    var seen={},bad=[],n=0;
+    r.list.forEach(function(x){if(!x.to)return;n++;
+      if(x.to===x.name)bad.push(x.name+" bốc trúng chính mình");
+      if(seen[x.to])bad.push(x.to+" bị 2 người cùng tặng");seen[x.to]=1});
+    box.appendChild(el("p",bad.length?"⚠️ "+bad.join("; "):"✅ "+n+"/"+r.list.length+" đã bốc, không ai trúng mình, không ai bị trùng","chk"));
+    r.list.forEach(function(x){
+      var d=el("div","","row");
+      d.appendChild(el("b",x.name));d.appendChild(document.createTextNode(x.to?"  →  "+x.to:"  →  chưa bốc"));
+      d.appendChild(el("small","Điều kiện đã ra: "+(x.wish||"chưa có")));box.appendChild(d)});
+    box.classList.remove("hide");b.textContent="Ẩn kết quả quản trị";
+  };
+})();
+</script>
 </body>
 </html>
