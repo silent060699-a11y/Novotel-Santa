@@ -93,6 +93,15 @@ export default async (req) => {
       return json(r, r.error ? 503 : 200);
     }
 
+    if (route === "results") {
+      const key = process.env.ADMIN_KEY;
+      if (!key || body.key !== key) return json({ error: "forbidden" }, 403);
+      const st = await read();
+      return json({ ok: true, list: PLAYERS.map((name, i) => ({
+        name, to: st.draws[i] !== undefined ? PLAYERS[st.draws[i]] : null, wish: st.wishes[i] || "",
+      })) });
+    }
+
     if (route === "reset") {
       const key = process.env.ADMIN_KEY;
       if (!key || body.key !== key) return json({ error: "forbidden" }, 403);
