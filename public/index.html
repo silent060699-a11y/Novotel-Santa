@@ -678,5 +678,39 @@ $("reset").dataset.on=location.hash==="#admin"?"1":"";route();
   };
 })();
 </script>
+<style>
+#rules .card h3{font-family:var(--serif);font-size:20px;margin:0 0 10px}
+#rules .card p,#rules .card li{font-size:15px;margin:0 0 10px}
+#rules .card ol,#rules .card ul{margin:0;padding-left:22px}
+#rules .ex{background:#f4ebda;border-left:4px solid var(--pine);border-radius:14px;padding:12px 14px;margin:0!important}
+#rulesBtn{color:var(--gold2)}
+#rules .btn{text-decoration:none;margin:0}
+</style>
+<script>
+/* Trang thể lệ */
+(function(){
+  var v=document.createElement("div");v.id="rules";v.className="hide";
+  v.innerHTML='<header class="mast"><div class="brand">Novotel Saigon Centre</div><h1>Thể lệ</h1><p class="lede">Đọc 1 phút là chơi được.</p></header>'
+  +'<section class="card"><h3>🎅 Secret Santa là gì?</h3><p>Mỗi người bí mật tặng quà cho <b>một</b> đồng nghiệp, và nhận quà từ <b>một</b> đồng nghiệp khác. Bạn biết mình tặng ai, nhưng không biết ai tặng mình.</p>'
+  +'<p class="ex"><b>Ví dụ:</b> Bạn bốc trúng Lan và viết “hát một bài”.<br>→ Bạn mua quà cho Lan.<br>→ Ngày trao quà, <b>Lan phải hát</b> thì mới được nhận quà.<br>→ Bạn <b>không</b> phải hát.</p></section>'
+  +'<section class="card"><h3>📱 Cách dùng web</h3><ol><li><b>Chọn tên của bạn</b> trong danh sách.</li><li><b>Viết điều kiện</b>: người được bạn tặng phải làm gì để nhận quà. Rồi bấm <b>Lưu điều kiện</b>.</li><li>Bấm <b>Bốc thăm ngẫu nhiên</b> để biết bạn tặng quà cho ai.</li><li><b>Chuẩn bị quà</b> cho người đó.</li><li>Bấm <b>Xem bạn phải làm gì để được nhận quà</b> để biết Santa của bạn yêu cầu gì. Nếu chưa thấy, quay lại sau.</li></ol></section>'
+  +'<section class="card"><h3>📜 Luật chơi</h3><ul><li>Mỗi người chỉ bốc <b>một lần</b>, không bốc lại được.</li><li>Không ai bốc trúng chính mình.</li><li>Chỉ chọn <b>tên của bạn</b>, không bốc hay xem thay người khác.</li><li><b>Giữ bí mật</b> người bạn tặng đến ngày trao quà.</li><li>Điều kiện nên vui, dễ làm, không làm ai khó xử.</li><li>Ban tổ chức xem được toàn bộ kết quả để tránh gian lận.</li></ul></section>'
+  +'<section class="card"><h3>❓ Hay hỏi</h3><p><b>Quên mình bốc trúng ai?</b><br>Chọn tên bạn rồi bấm “Xem lại kết quả”.</p><p><b>Muốn sửa điều kiện?</b><br>Sửa trong ô rồi bấm Lưu điều kiện lần nữa.</p><p><b>Máy đang hiện tên người khác?</b><br>Bấm “Không phải bạn? Đổi người chơi”.</p><p style="margin:0"><b>Ai đã bốc rồi?</b><br>Xem bảng “Tiến độ mọi người”.</p></section>'
+  +'<a class="btn gold" href="#draw">Tôi hiểu rồi, vào chơi 🎁</a>';
+  document.querySelector(".wrap").appendChild(v);
+  var p=document.createElement("p");p.className="nav";
+  p.innerHTML='<a id="rulesBtn" href="#rules">📖 Thể lệ và cách chơi</a>';
+  p.style.margin="12px 0 0";
+  document.querySelector("#draw .mast").appendChild(p);
+  function go(){
+    var on=location.hash==="#rules";v.classList.toggle("hide",!on);
+    if(on){$("draw").classList.add("hide");$("poster").classList.add("hide");scrollTo(0,0);
+      try{localStorage.setItem("santa-rules","1")}catch(e){}}
+  }
+  addEventListener("hashchange",go);
+  try{if(!location.hash&&!localStorage.getItem("santa-rules"))history.replaceState(null,"","#rules")}catch(e){}
+  go();
+})();
+</script>
 </body>
 </html>
